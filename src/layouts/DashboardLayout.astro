@@ -1,0 +1,28 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import Sidebar from "../components/dashboard/Sidebar.astro";
+import ConvexProvider from "../components/ConvexProvider";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+
+const { isAuthenticated, userId } = Astro.locals.auth();
+
+if (!isAuthenticated || !userId) {
+  return Astro.redirect("/sign-in");
+}
+---
+
+<BaseLayout title={title}>
+  <ConvexProvider client:load clerkId={userId}>
+    <div class="flex min-h-screen">
+      <Sidebar />
+      <main class="ml-64 flex-1 p-8">
+        <slot />
+      </main>
+    </div>
+  </ConvexProvider>
+</BaseLayout>

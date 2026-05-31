@@ -1,0 +1,21 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+import DashboardHeader from "../../components/dashboard/DashboardHeader.astro";
+import DashboardStats from "../../components/dashboard/DashboardStats";
+---
+
+<DashboardLayout title="Dashboard">
+  <div class="space-y-8">
+    <DashboardHeader
+      title="Dashboard"
+      description="Welcome back! Here's an overview of your account."
+    />
+
+    <DashboardStats client:load />
+
+    <div class="rounded-xl border border-gray-800 bg-gray-900 p-6">
+      <h2 class="text-lg font-semibold text-white">Recent Activity</h2>
+      <p class="mt-4 text-sm text-gray-400">No recent activity. Create a workspace to get started.</p>
+    </div>
+  </div>
+</DashboardLayout>

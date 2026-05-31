@@ -1,0 +1,22 @@
+---
+import DashboardLayout from "../../layouts/DashboardLayout.astro";
+import DashboardHeader from "../../components/dashboard/DashboardHeader.astro";
+import BillingInfo from "../../components/dashboard/BillingInfo";
+import Pricing from "../../components/billing/Pricing.astro";
+---
+
+<DashboardLayout title="Billing - Dashboard">
+  <div class="space-y-8">
+    <DashboardHeader
+      title="Billing"
+      description="Manage your subscription and billing details."
+    />
+
+    <BillingInfo client:load />
+
+    <div id="plans">
+      <h2 class="mb-4 text-lg font-semibold text-white">Available Plans</h2>
+      <Pricing />
+    </div>
+  </div>
+</DashboardLayout>

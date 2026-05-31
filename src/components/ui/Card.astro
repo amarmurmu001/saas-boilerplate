@@ -1,0 +1,24 @@
+---
+export interface Props {
+  type?: "default" | "success" | "error" | "warning";
+  title: string;
+  description?: string;
+}
+
+const { type = "default", title, description } = Astro.props;
+
+const types = {
+  default: "border-gray-800 bg-gray-900",
+  success: "border-green-900/50 bg-green-900/10",
+  error: "border-red-900/50 bg-red-900/10",
+  warning: "border-yellow-900/50 bg-yellow-900/10",
+};
+---
+
+<div class={`rounded-xl border p-6 ${types[type]}`}>
+  <h3 class="text-lg font-semibold text-white">{title}</h3>
+  {description && <p class="mt-2 text-sm text-gray-400">{description}</p>}
+  <div class="mt-4">
+    <slot />
+  </div>
+</div>
